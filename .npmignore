@@ -1,0 +1,17 @@
+# Source files not needed in package
+.gitignore
+.npmignore
+postcss.config.js
+
+# Development files
+node_modules/
+.DS_Store
+*.log
+.env
+.env.local
+
+# Keep these:
+# dist/
+# src/
+# README.md
+# package.json

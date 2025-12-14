@@ -1,0 +1,337 @@
+/**
+ * NeonFlame UI - Dashboard Components
+ * Dashboard layouts, stats cards, widgets
+ */
+
+/* ========================================
+   Dashboard Layout
+   ======================================== */
+
+.flames-dashboard {
+  display: grid;
+  gap: var(--flames-space-6);
+}
+
+.flames-dashboard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--flames-space-4);
+  flex-wrap: wrap;
+}
+
+.flames-dashboard-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--flames-text);
+  margin: 0;
+}
+
+.flames-dashboard-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--flames-space-3);
+}
+
+/* ========================================
+   Stats Grid
+   ======================================== */
+
+.flames-dashboard-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--flames-space-4);
+}
+
+/* ========================================
+   Stat Card
+   ======================================== */
+
+.flames-stat-card {
+  position: relative;
+  padding: var(--flames-space-5);
+  background-color: var(--flames-card-bg);
+  backdrop-filter: blur(24px);
+  border: 1px solid var(--flames-border);
+  border-radius: var(--flames-radius-xl);
+  transition: all var(--flames-transition-normal);
+  overflow: hidden;
+}
+
+.flames-stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(to right, var(--flames-neon-cyan), var(--flames-neon-purple));
+  opacity: 0;
+  transition: opacity var(--flames-transition-fast);
+}
+
+.flames-stat-card:hover {
+  border-color: rgba(0, 245, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+.flames-stat-card:hover::before {
+  opacity: 1;
+}
+
+.flames-stat-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: var(--flames-space-3);
+}
+
+.flames-stat-card-icon {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(0, 245, 255, 0.15), rgba(168, 85, 247, 0.15));
+  border-radius: var(--flames-radius-lg);
+  color: var(--flames-neon-cyan);
+}
+
+.flames-stat-card-icon.cyan { color: var(--flames-neon-cyan); }
+.flames-stat-card-icon.purple { color: var(--flames-neon-purple); }
+.flames-stat-card-icon.pink { color: var(--flames-neon-pink); }
+.flames-stat-card-icon.green { color: var(--flames-neon-green); }
+.flames-stat-card-icon.orange { color: var(--flames-neon-orange); }
+
+.flames-stat-card-trend {
+  display: flex;
+  align-items: center;
+  gap: var(--flames-space-1);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.flames-stat-card-trend.up {
+  color: var(--flames-neon-green);
+}
+
+.flames-stat-card-trend.down {
+  color: var(--flames-neon-pink);
+}
+
+.flames-stat-card-value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--flames-text);
+  line-height: 1;
+  margin-bottom: var(--flames-space-1);
+}
+
+.flames-stat-card-label {
+  font-size: 0.875rem;
+  color: var(--flames-text-muted);
+}
+
+/* ========================================
+   Dashboard Main Content
+   ======================================== */
+
+.flames-dashboard-main {
+  display: grid;
+  grid-template-columns: 1fr 350px;
+  gap: var(--flames-space-6);
+}
+
+@media (max-width: 1200px) {
+  .flames-dashboard-main {
+    grid-template-columns: 1fr;
+  }
+}
+
+.flames-dashboard-primary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--flames-space-6);
+}
+
+.flames-dashboard-secondary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--flames-space-6);
+}
+
+/* ========================================
+   Widget Card
+   ======================================== */
+
+.flames-widget {
+  background-color: var(--flames-card-bg);
+  backdrop-filter: blur(24px);
+  border: 1px solid var(--flames-border);
+  border-radius: var(--flames-radius-xl);
+  overflow: hidden;
+}
+
+.flames-widget-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--flames-space-4);
+  border-bottom: 1px solid var(--flames-border);
+}
+
+.flames-widget-title {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--flames-text);
+  margin: 0;
+}
+
+.flames-widget-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--flames-space-2);
+}
+
+.flames-widget-body {
+  padding: var(--flames-space-4);
+}
+
+.flames-widget-body-flush {
+  padding: 0;
+}
+
+.flames-widget-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--flames-space-3) var(--flames-space-4);
+  border-top: 1px solid var(--flames-border);
+  background-color: var(--flames-bg-tertiary);
+}
+
+/* ========================================
+   Chart Placeholder
+   ======================================== */
+
+.flames-chart-container {
+  position: relative;
+  width: 100%;
+  height: 300px;
+}
+
+.flames-chart-container-sm {
+  height: 200px;
+}
+
+.flames-chart-container-lg {
+  height: 400px;
+}
+
+/* ========================================
+   Activity Feed
+   ======================================== */
+
+.flames-activity-feed {
+  display: flex;
+  flex-direction: column;
+}
+
+.flames-activity-item {
+  display: flex;
+  gap: var(--flames-space-3);
+  padding: var(--flames-space-3) 0;
+  border-bottom: 1px solid var(--flames-border);
+}
+
+.flames-activity-item:last-child {
+  border-bottom: none;
+}
+
+.flames-activity-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--flames-radius-full);
+  background-color: var(--flames-bg-tertiary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--flames-text-muted);
+}
+
+.flames-activity-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.flames-activity-text {
+  font-size: 0.875rem;
+  color: var(--flames-text);
+  line-height: 1.4;
+}
+
+.flames-activity-text strong {
+  font-weight: 600;
+}
+
+.flames-activity-time {
+  font-size: 0.75rem;
+  color: var(--flames-text-muted);
+  margin-top: var(--flames-space-1);
+}
+
+/* ========================================
+   Progress Widget
+   ======================================== */
+
+.flames-progress-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--flames-space-4);
+}
+
+.flames-progress-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--flames-space-2);
+}
+
+.flames-progress-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.flames-progress-label {
+  font-size: 0.875rem;
+  color: var(--flames-text);
+}
+
+.flames-progress-value {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--flames-text-muted);
+}
+
+.flames-progress-bar {
+  height: 6px;
+  background-color: var(--flames-bg-tertiary);
+  border-radius: var(--flames-radius-full);
+  overflow: hidden;
+}
+
+.flames-progress-fill {
+  height: 100%;
+  background: linear-gradient(to right, var(--flames-neon-cyan), var(--flames-neon-purple));
+  border-radius: var(--flames-radius-full);
+  transition: width var(--flames-transition-normal);
+}
+
+.flames-progress-fill.cyan { background: var(--flames-neon-cyan); }
+.flames-progress-fill.purple { background: var(--flames-neon-purple); }
+.flames-progress-fill.pink { background: var(--flames-neon-pink); }
+.flames-progress-fill.green { background: var(--flames-neon-green); }
+.flames-progress-fill.orange { background: var(--flames-neon-orange); }

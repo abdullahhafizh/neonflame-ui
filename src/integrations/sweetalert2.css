@@ -1,0 +1,382 @@
+/**
+ * NeonFlame UI - SweetAlert2 Integration
+ * Complete theming for SweetAlert2 modals and dialogs
+ */
+
+/* Backdrop */
+.swal2-container {
+  backdrop-filter: blur(4px) !important;
+  -webkit-backdrop-filter: blur(4px) !important;
+}
+
+.swal2-backdrop-show {
+  background: rgba(0, 0, 0, 0.6) !important;
+}
+
+/* Popup container */
+.swal2-popup {
+  background-color: var(--flames-card-bg) !important;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--flames-border) !important;
+  border-radius: var(--flames-radius-xl) !important;
+  box-shadow: var(--flames-shadow-glass), 0 0 40px rgba(0, 245, 255, 0.1) !important;
+  font-family: var(--flames-font-sans) !important;
+  padding: var(--flames-space-6) !important;
+  color: var(--flames-text) !important;
+}
+
+/* Flames theme class */
+.swal2-popup.flames-swal,
+.swal2-popup.swal2-flames {
+  background-color: var(--flames-card-bg) !important;
+}
+
+/* Show animation */
+.swal2-show {
+  animation: flames-swal-show 0.3s ease-out !important;
+}
+
+@keyframes flames-swal-show {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Hide animation */
+.swal2-hide {
+  animation: flames-swal-hide 0.2s ease-in !important;
+}
+
+@keyframes flames-swal-hide {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+/* Title */
+.swal2-title {
+  color: var(--flames-text) !important;
+  font-size: 1.5rem !important;
+  font-weight: 700 !important;
+  padding: 0 !important;
+  margin-bottom: var(--flames-space-2) !important;
+}
+
+/* Content / HTML container */
+.swal2-html-container {
+  color: var(--flames-text-muted) !important;
+  font-size: 0.9375rem !important;
+  line-height: 1.6 !important;
+  margin: var(--flames-space-4) 0 !important;
+  padding: 0 !important;
+}
+
+/* Close button */
+.swal2-close {
+  color: var(--flames-text-muted) !important;
+  font-size: 2rem !important;
+  font-weight: 400 !important;
+  transition: all var(--flames-transition-fast);
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: var(--flames-radius-md) !important;
+}
+
+.swal2-close:hover {
+  color: var(--flames-neon-pink) !important;
+  background-color: rgba(236, 72, 153, 0.1) !important;
+}
+
+.swal2-close:focus {
+  box-shadow: none !important;
+}
+
+/* Icons */
+.swal2-icon {
+  margin: var(--flames-space-4) auto !important;
+  border-width: 3px !important;
+}
+
+.swal2-icon.swal2-success {
+  border-color: var(--flames-neon-green) !important;
+  color: var(--flames-neon-green) !important;
+}
+
+.swal2-icon.swal2-success [class^='swal2-success-line'] {
+  background-color: var(--flames-neon-green) !important;
+}
+
+.swal2-icon.swal2-success .swal2-success-ring {
+  border-color: rgba(34, 197, 94, 0.3) !important;
+}
+
+.swal2-icon.swal2-error {
+  border-color: var(--flames-neon-pink) !important;
+  color: var(--flames-neon-pink) !important;
+}
+
+.swal2-icon.swal2-error [class^='swal2-x-mark-line'] {
+  background-color: var(--flames-neon-pink) !important;
+}
+
+.swal2-icon.swal2-warning {
+  border-color: var(--flames-neon-orange) !important;
+  color: var(--flames-neon-orange) !important;
+}
+
+.swal2-icon.swal2-info {
+  border-color: var(--flames-neon-cyan) !important;
+  color: var(--flames-neon-cyan) !important;
+}
+
+.swal2-icon.swal2-question {
+  border-color: var(--flames-neon-purple) !important;
+  color: var(--flames-neon-purple) !important;
+}
+
+/* Buttons container */
+.swal2-actions {
+  margin-top: var(--flames-space-6) !important;
+  gap: var(--flames-space-3) !important;
+}
+
+/* Confirm button */
+.swal2-confirm {
+  background: linear-gradient(135deg, var(--flames-neon-cyan), var(--flames-neon-purple)) !important;
+  border: none !important;
+  border-radius: var(--flames-radius-xl) !important;
+  color: white !important;
+  font-weight: 600 !important;
+  font-size: 0.875rem !important;
+  padding: var(--flames-space-3) var(--flames-space-6) !important;
+  transition: all var(--flames-transition-fast);
+  box-shadow: 0 0 20px rgba(0, 245, 255, 0.2);
+}
+
+.swal2-confirm:hover {
+  filter: brightness(1.1);
+  box-shadow: 0 0 30px rgba(0, 245, 255, 0.4);
+}
+
+.swal2-confirm:focus {
+  box-shadow: 0 0 0 3px rgba(0, 245, 255, 0.3) !important;
+}
+
+/* Cancel button */
+.swal2-cancel {
+  background-color: transparent !important;
+  border: 1px solid var(--flames-border) !important;
+  border-radius: var(--flames-radius-xl) !important;
+  color: var(--flames-text) !important;
+  font-weight: 600 !important;
+  font-size: 0.875rem !important;
+  padding: var(--flames-space-3) var(--flames-space-6) !important;
+  transition: all var(--flames-transition-fast);
+}
+
+.swal2-cancel:hover {
+  background-color: var(--flames-bg-tertiary) !important;
+  border-color: var(--flames-neon-pink) !important;
+  color: var(--flames-neon-pink) !important;
+}
+
+.swal2-cancel:focus {
+  box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.2) !important;
+}
+
+/* Deny button */
+.swal2-deny {
+  background-color: var(--flames-neon-pink) !important;
+  border: none !important;
+  border-radius: var(--flames-radius-xl) !important;
+  color: white !important;
+  font-weight: 600 !important;
+  font-size: 0.875rem !important;
+  padding: var(--flames-space-3) var(--flames-space-6) !important;
+  transition: all var(--flames-transition-fast);
+}
+
+.swal2-deny:hover {
+  filter: brightness(1.1);
+}
+
+.swal2-deny:focus {
+  box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.3) !important;
+}
+
+/* Styled buttons */
+.swal2-styled:focus {
+  box-shadow: none !important;
+}
+
+/* Input fields */
+.swal2-input,
+.swal2-textarea,
+.swal2-select {
+  background-color: var(--flames-input-bg) !important;
+  border: 1px solid var(--flames-border) !important;
+  border-radius: var(--flames-radius-lg) !important;
+  color: var(--flames-text) !important;
+  font-family: var(--flames-font-sans) !important;
+  font-size: 0.875rem !important;
+  padding: var(--flames-space-3) var(--flames-space-4) !important;
+  transition: all var(--flames-transition-fast);
+  box-shadow: none !important;
+}
+
+.swal2-input::placeholder,
+.swal2-textarea::placeholder {
+  color: var(--flames-text-muted) !important;
+}
+
+.swal2-input:focus,
+.swal2-textarea:focus,
+.swal2-select:focus {
+  border-color: rgba(0, 245, 255, 0.5) !important;
+  box-shadow: 0 0 0 3px rgba(0, 245, 255, 0.2) !important;
+  outline: none !important;
+}
+
+/* File input */
+.swal2-file {
+  background-color: var(--flames-input-bg) !important;
+  border: 1px solid var(--flames-border) !important;
+  border-radius: var(--flames-radius-lg) !important;
+  color: var(--flames-text) !important;
+  font-size: 0.875rem !important;
+}
+
+/* Radio and checkbox */
+.swal2-radio,
+.swal2-checkbox {
+  background-color: transparent !important;
+  color: var(--flames-text) !important;
+}
+
+.swal2-radio input,
+.swal2-checkbox input {
+  accent-color: var(--flames-neon-cyan);
+}
+
+/* Range input */
+.swal2-range {
+  background-color: transparent !important;
+}
+
+.swal2-range input {
+  background: var(--flames-bg-tertiary) !important;
+}
+
+.swal2-range input::-webkit-slider-thumb {
+  background: linear-gradient(135deg, var(--flames-neon-cyan), var(--flames-neon-purple)) !important;
+}
+
+/* Validation message */
+.swal2-validation-message {
+  background-color: rgba(236, 72, 153, 0.1) !important;
+  border: 1px solid rgba(236, 72, 153, 0.3) !important;
+  border-radius: var(--flames-radius-md) !important;
+  color: var(--flames-neon-pink) !important;
+  font-size: 0.875rem !important;
+  padding: var(--flames-space-3) !important;
+  margin: var(--flames-space-3) 0 0 !important;
+}
+
+.swal2-validation-message::before {
+  background-color: var(--flames-neon-pink) !important;
+}
+
+/* Footer */
+.swal2-footer {
+  border-top: 1px solid var(--flames-border) !important;
+  color: var(--flames-text-muted) !important;
+  font-size: 0.875rem !important;
+  margin-top: var(--flames-space-6) !important;
+  padding-top: var(--flames-space-4) !important;
+}
+
+.swal2-footer a {
+  color: var(--flames-neon-cyan) !important;
+  text-decoration: none;
+}
+
+.swal2-footer a:hover {
+  text-decoration: underline;
+}
+
+/* Timer progress bar */
+.swal2-timer-progress-bar {
+  background: linear-gradient(to right, var(--flames-neon-cyan), var(--flames-neon-purple)) !important;
+  height: 4px !important;
+}
+
+.swal2-timer-progress-bar-container {
+  background-color: var(--flames-bg-tertiary) !important;
+}
+
+/* Loading state */
+.swal2-loading .swal2-confirm {
+  background: var(--flames-bg-tertiary) !important;
+  box-shadow: none !important;
+}
+
+.swal2-loading .swal2-loader {
+  border-color: var(--flames-neon-cyan) transparent var(--flames-neon-cyan) transparent !important;
+}
+
+/* Image */
+.swal2-image {
+  border-radius: var(--flames-radius-lg) !important;
+  margin: var(--flames-space-4) auto !important;
+}
+
+/* Progress steps */
+.swal2-progress-steps {
+  margin-bottom: var(--flames-space-4) !important;
+}
+
+.swal2-progress-steps .swal2-progress-step {
+  background: var(--flames-bg-tertiary) !important;
+  color: var(--flames-text-muted) !important;
+  width: 2.5rem !important;
+  height: 2.5rem !important;
+  font-weight: 600 !important;
+}
+
+.swal2-progress-steps .swal2-progress-step.swal2-active-progress-step {
+  background: linear-gradient(135deg, var(--flames-neon-cyan), var(--flames-neon-purple)) !important;
+  color: white !important;
+}
+
+.swal2-progress-steps .swal2-progress-step-line {
+  background: var(--flames-border) !important;
+}
+
+/* Toast mode */
+.swal2-popup.swal2-toast {
+  padding: var(--flames-space-3) var(--flames-space-4) !important;
+  border-radius: var(--flames-radius-lg) !important;
+  box-shadow: var(--flames-shadow-glass) !important;
+}
+
+.swal2-popup.swal2-toast .swal2-title {
+  font-size: 0.9375rem !important;
+  margin: 0 !important;
+}
+
+.swal2-popup.swal2-toast .swal2-icon {
+  width: 2rem !important;
+  height: 2rem !important;
+  margin: 0 var(--flames-space-3) 0 0 !important;
+}

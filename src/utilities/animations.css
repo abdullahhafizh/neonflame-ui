@@ -1,0 +1,178 @@
+/* ========================================
+   Animations
+   ======================================== */
+
+/* Keyframes */
+@keyframes flames-glow {
+  0% { box-shadow: 0 0 20px rgba(0, 245, 255, 0.3); }
+  100% { box-shadow: 0 0 30px rgba(168, 85, 247, 0.4); }
+}
+
+@keyframes flames-float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes flames-pulse-neon {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+@keyframes flames-gradient {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes flames-slide-up {
+  0% { transform: translateY(10px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes flames-slide-down {
+  0% { transform: translateY(-10px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes flames-slide-left {
+  0% { transform: translateX(10px); opacity: 0; }
+  100% { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes flames-slide-right {
+  0% { transform: translateX(-10px); opacity: 0; }
+  100% { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes flames-fade-in {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes flames-fade-out {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes flames-scale-in {
+  0% { transform: scale(0.95); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes flames-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes flames-ping {
+  75%, 100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+@keyframes flames-bounce {
+  0%, 100% {
+    transform: translateY(-25%);
+    animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
+  }
+  50% {
+    transform: translateY(0);
+    animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+  }
+}
+
+@keyframes flames-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* Animation classes */
+.flames-animate-glow {
+  animation: flames-glow 2s ease-in-out infinite alternate;
+}
+
+.flames-animate-float {
+  animation: flames-float 6s ease-in-out infinite;
+}
+
+.flames-animate-pulse-neon {
+  animation: flames-pulse-neon 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.flames-animate-gradient {
+  background-size: 200% 200%;
+  animation: flames-gradient 8s ease infinite;
+}
+
+.flames-animate-slide-up {
+  animation: flames-slide-up 0.3s ease-out;
+}
+
+.flames-animate-slide-down {
+  animation: flames-slide-down 0.3s ease-out;
+}
+
+.flames-animate-slide-left {
+  animation: flames-slide-left 0.3s ease-out;
+}
+
+.flames-animate-slide-right {
+  animation: flames-slide-right 0.3s ease-out;
+}
+
+.flames-animate-fade-in {
+  animation: flames-fade-in 0.2s ease-out;
+}
+
+.flames-animate-fade-out {
+  animation: flames-fade-out 0.2s ease-out;
+}
+
+.flames-animate-scale-in {
+  animation: flames-scale-in 0.2s ease-out;
+}
+
+.flames-animate-spin {
+  animation: flames-spin 1s linear infinite;
+}
+
+.flames-animate-ping {
+  animation: flames-ping 1s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.flames-animate-bounce {
+  animation: flames-bounce 1s infinite;
+}
+
+/* Shimmer loading effect */
+.flames-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--flames-bg-tertiary) 0%,
+    var(--flames-bg-secondary) 50%,
+    var(--flames-bg-tertiary) 100%
+  );
+  background-size: 200% 100%;
+  animation: flames-shimmer 1.5s ease-in-out infinite;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .flames-animate-glow,
+  .flames-animate-float,
+  .flames-animate-pulse-neon,
+  .flames-animate-gradient,
+  .flames-animate-slide-up,
+  .flames-animate-slide-down,
+  .flames-animate-slide-left,
+  .flames-animate-slide-right,
+  .flames-animate-fade-in,
+  .flames-animate-fade-out,
+  .flames-animate-scale-in,
+  .flames-animate-spin,
+  .flames-animate-ping,
+  .flames-animate-bounce,
+  .flames-shimmer {
+    animation: none;
+  }
+}

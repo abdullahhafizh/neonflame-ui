@@ -1,0 +1,129 @@
+/* ========================================
+   Card Components
+   ======================================== */
+
+/* Neo-morphic card */
+.flames-card {
+  background-color: var(--flames-card-bg);
+  backdrop-filter: blur(24px);
+  border-radius: var(--flames-radius-xl);
+  border: 1px solid var(--flames-border);
+  box-shadow: var(--flames-card-shadow);
+  transition: all var(--flames-transition-normal);
+}
+
+/* Card with hover effect */
+.flames-card-hover {
+  background-color: var(--flames-card-bg);
+  backdrop-filter: blur(24px);
+  border-radius: var(--flames-radius-xl);
+  border: 1px solid var(--flames-border);
+  box-shadow: var(--flames-card-shadow);
+  transition: all var(--flames-transition-normal);
+}
+
+.flames-card-hover:hover {
+  border-color: rgba(0, 245, 255, 0.3);
+  box-shadow: var(--flames-card-shadow), 0 0 20px rgba(0, 245, 255, 0.1);
+  transform: translateY(-2px);
+}
+
+/* Glass card */
+.flames-card-glass {
+  background-color: var(--flames-card-bg);
+  backdrop-filter: blur(24px);
+  border: 1px solid var(--flames-border);
+  border-radius: var(--flames-radius-xl);
+}
+
+/* Neon bordered cards */
+.flames-card-neon-cyan {
+  background-color: var(--flames-card-bg);
+  border: 1px solid rgba(0, 245, 255, 0.5);
+  border-radius: var(--flames-radius-xl);
+  box-shadow: 0 0 15px rgba(0, 245, 255, 0.2), inset 0 0 15px rgba(0, 245, 255, 0.05);
+}
+
+.flames-card-neon-purple {
+  background-color: var(--flames-card-bg);
+  border: 1px solid rgba(168, 85, 247, 0.5);
+  border-radius: var(--flames-radius-xl);
+  box-shadow: 0 0 15px rgba(168, 85, 247, 0.2), inset 0 0 15px rgba(168, 85, 247, 0.05);
+}
+
+.flames-card-neon-pink {
+  background-color: var(--flames-card-bg);
+  border: 1px solid rgba(236, 72, 153, 0.5);
+  border-radius: var(--flames-radius-xl);
+  box-shadow: 0 0 15px rgba(236, 72, 153, 0.2), inset 0 0 15px rgba(236, 72, 153, 0.05);
+}
+
+/* Card sections */
+.flames-card-header {
+  padding: var(--flames-space-4) var(--flames-space-6);
+  border-bottom: 1px solid var(--flames-border);
+}
+
+.flames-card-body {
+  padding: var(--flames-space-6);
+}
+
+.flames-card-footer {
+  padding: var(--flames-space-4) var(--flames-space-6);
+  border-top: 1px solid var(--flames-border);
+}
+
+/* Stats cards */
+.flames-stat-card {
+  background-color: var(--flames-card-bg);
+  border-radius: var(--flames-radius-xl);
+  border: 1px solid var(--flames-border);
+  padding: var(--flames-space-6);
+  position: relative;
+  overflow: hidden;
+}
+
+.flames-stat-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.flames-stat-card-cyan::before {
+  background: linear-gradient(135deg, rgba(0, 245, 255, 0.1) 0%, transparent 100%);
+}
+
+.flames-stat-card-purple::before {
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.1) 0%, transparent 100%);
+}
+
+.flames-stat-card-pink::before {
+  background: linear-gradient(135deg, rgba(236, 72, 153, 0.1) 0%, transparent 100%);
+}
+
+.flames-stat-card-green::before {
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.1) 0%, transparent 100%);
+}
+
+/* Card title */
+.flames-card-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--flames-text);
+  margin-bottom: var(--flames-space-2);
+}
+
+/* Card description */
+.flames-card-description {
+  font-size: 0.875rem;
+  color: var(--flames-text-muted);
+}
+
+/* Compact card */
+.flames-card-compact .flames-card-header,
+.flames-card-compact .flames-card-body,
+.flames-card-compact .flames-card-footer {
+  padding: var(--flames-space-3) var(--flames-space-4);
+}

@@ -1,0 +1,236 @@
+/**
+ * NeonFlame UI - Notyf Integration
+ * Complete theming for Notyf notifications
+ */
+
+/* Main container */
+.notyf {
+  font-family: var(--flames-font-sans);
+}
+
+/* Toast wrapper */
+.notyf__toast {
+  background-color: var(--flames-card-bg) !important;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--flames-border) !important;
+  border-radius: var(--flames-radius-lg) !important;
+  box-shadow: var(--flames-shadow-glass) !important;
+  padding: 0 !important;
+  min-width: 300px;
+  max-width: 400px;
+}
+
+.notyf__toast:hover {
+  box-shadow: var(--flames-shadow-glass), 0 0 20px rgba(0, 245, 255, 0.1) !important;
+}
+
+/* Toast inner wrapper */
+.notyf__wrapper {
+  padding: var(--flames-space-4) !important;
+  padding-left: var(--flames-space-12) !important;
+  display: flex;
+  align-items: center;
+}
+
+/* Success toast */
+.notyf__toast--success {
+  border-left: 4px solid var(--flames-neon-green) !important;
+}
+
+.notyf__toast--success .notyf__icon {
+  background-color: rgba(34, 197, 94, 0.15) !important;
+  color: var(--flames-neon-green) !important;
+}
+
+.notyf__toast--success .notyf__icon svg {
+  stroke: var(--flames-neon-green) !important;
+}
+
+/* Error toast */
+.notyf__toast--error {
+  border-left: 4px solid var(--flames-neon-pink) !important;
+}
+
+.notyf__toast--error .notyf__icon {
+  background-color: rgba(236, 72, 153, 0.15) !important;
+  color: var(--flames-neon-pink) !important;
+}
+
+.notyf__toast--error .notyf__icon svg {
+  stroke: var(--flames-neon-pink) !important;
+}
+
+/* Warning toast (custom type) */
+.notyf__toast--warning {
+  border-left: 4px solid var(--flames-neon-orange) !important;
+}
+
+.notyf__toast--warning .notyf__icon {
+  background-color: rgba(249, 115, 22, 0.15) !important;
+  color: var(--flames-neon-orange) !important;
+}
+
+/* Info toast (custom type) */
+.notyf__toast--info {
+  border-left: 4px solid var(--flames-neon-cyan) !important;
+}
+
+.notyf__toast--info .notyf__icon {
+  background-color: rgba(0, 245, 255, 0.15) !important;
+  color: var(--flames-neon-cyan) !important;
+}
+
+/* Icon container */
+.notyf__icon {
+  position: absolute !important;
+  left: var(--flames-space-4) !important;
+  width: 24px !important;
+  height: 24px !important;
+  min-width: 24px !important;
+  border-radius: var(--flames-radius-full) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 0 !important;
+  opacity: 1 !important;
+  background: transparent;
+}
+
+.notyf__icon svg {
+  width: 14px !important;
+  height: 14px !important;
+}
+
+/* Icon ripple effect */
+.notyf__icon--success,
+.notyf__icon--error {
+  background: transparent !important;
+}
+
+/* Message */
+.notyf__message {
+  color: var(--flames-text) !important;
+  font-size: 0.9375rem !important;
+  font-weight: 500 !important;
+  line-height: 1.5 !important;
+}
+
+/* Dismiss button */
+.notyf__dismiss {
+  position: absolute !important;
+  top: 50% !important;
+  right: var(--flames-space-3) !important;
+  transform: translateY(-50%) !important;
+  width: 24px !important;
+  height: 24px !important;
+  margin: 0 !important;
+  border-radius: var(--flames-radius-sm) !important;
+  opacity: 0.5;
+  transition: all var(--flames-transition-fast);
+}
+
+.notyf__dismiss:hover {
+  opacity: 1;
+  background-color: var(--flames-bg-tertiary) !important;
+}
+
+.notyf__dismiss-btn {
+  width: 100% !important;
+  height: 100% !important;
+  padding: 0 !important;
+  background: transparent !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.notyf__dismiss-btn::before,
+.notyf__dismiss-btn::after {
+  background-color: var(--flames-text-muted) !important;
+  width: 10px !important;
+  height: 2px !important;
+}
+
+/* Ripple effect */
+.notyf__ripple {
+  display: none !important;
+}
+
+/* Animations */
+.notyf__toast {
+  animation: flames-notyf-in 0.3s ease-out !important;
+}
+
+@keyframes flames-notyf-in {
+  from {
+    opacity: 0;
+    transform: translateX(100%) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+/* Left position */
+.notyf-announcer ~ .notyf .notyf__toast {
+  animation: flames-notyf-in 0.3s ease-out !important;
+}
+
+/* Custom container positions */
+.notyf__toast--upper {
+  margin-bottom: var(--flames-space-2) !important;
+}
+
+.notyf__toast--lower {
+  margin-top: var(--flames-space-2) !important;
+}
+
+/* With title support (custom) */
+.notyf__toast .notyf-title {
+  font-weight: 600 !important;
+  color: var(--flames-text) !important;
+  margin-bottom: var(--flames-space-1) !important;
+  font-size: 0.9375rem !important;
+}
+
+.notyf__toast .notyf-content {
+  font-size: 0.875rem !important;
+  color: var(--flames-text-muted) !important;
+}
+
+/* Progress bar (custom addition) */
+.notyf__toast .notyf-progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  border-radius: 0 0 var(--flames-radius-lg) var(--flames-radius-lg);
+  transition: width linear;
+}
+
+.notyf__toast--success .notyf-progress {
+  background: linear-gradient(to right, var(--flames-neon-green), rgba(34, 197, 94, 0.5));
+}
+
+.notyf__toast--error .notyf-progress {
+  background: linear-gradient(to right, var(--flames-neon-pink), rgba(236, 72, 153, 0.5));
+}
+
+.notyf__toast--warning .notyf-progress {
+  background: linear-gradient(to right, var(--flames-neon-orange), rgba(249, 115, 22, 0.5));
+}
+
+.notyf__toast--info .notyf-progress {
+  background: linear-gradient(to right, var(--flames-neon-cyan), rgba(0, 245, 255, 0.5));
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .notyf__toast {
+    width: calc(100vw - var(--flames-space-8)) !important;
+    min-width: auto !important;
+    max-width: none !important;
+  }
+}

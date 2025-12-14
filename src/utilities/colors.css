@@ -1,0 +1,155 @@
+/* ========================================
+   Color Utilities
+   ======================================== */
+
+/* Text colors - Theme aware */
+.flames-text {
+  color: var(--flames-text);
+}
+
+.flames-text-secondary {
+  color: var(--flames-text-secondary);
+}
+
+.flames-text-muted {
+  color: var(--flames-text-muted);
+}
+
+/* Neon text colors */
+.flames-text-cyan {
+  color: var(--flames-neon-cyan);
+}
+
+.flames-text-purple {
+  color: var(--flames-neon-purple);
+}
+
+.flames-text-pink {
+  color: var(--flames-neon-pink);
+}
+
+.flames-text-green {
+  color: var(--flames-neon-green);
+}
+
+.flames-text-blue {
+  color: var(--flames-neon-blue);
+}
+
+.flames-text-orange {
+  color: var(--flames-neon-orange);
+}
+
+/* Gradient text */
+.flames-text-gradient {
+  background: linear-gradient(to right, var(--flames-neon-cyan), var(--flames-neon-purple), var(--flames-neon-pink));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.flames-text-gradient-cyan-purple {
+  background: linear-gradient(to right, var(--flames-neon-cyan), var(--flames-neon-purple));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.flames-text-gradient-purple-pink {
+  background: linear-gradient(to right, var(--flames-neon-purple), var(--flames-neon-pink));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* Background colors - Theme aware */
+.flames-bg {
+  background-color: var(--flames-bg);
+}
+
+.flames-bg-secondary {
+  background-color: var(--flames-bg-secondary);
+}
+
+.flames-bg-tertiary {
+  background-color: var(--flames-bg-tertiary);
+}
+
+.flames-bg-card {
+  background-color: var(--flames-card-bg);
+}
+
+/* Neon background colors */
+.flames-bg-cyan {
+  background-color: var(--flames-neon-cyan);
+}
+
+.flames-bg-purple {
+  background-color: var(--flames-neon-purple);
+}
+
+.flames-bg-pink {
+  background-color: var(--flames-neon-pink);
+}
+
+.flames-bg-green {
+  background-color: var(--flames-neon-green);
+}
+
+.flames-bg-blue {
+  background-color: var(--flames-neon-blue);
+}
+
+.flames-bg-orange {
+  background-color: var(--flames-neon-orange);
+}
+
+/* Transparent neon backgrounds */
+.flames-bg-cyan-10 {
+  background-color: rgba(0, 245, 255, 0.1);
+}
+
+.flames-bg-purple-10 {
+  background-color: rgba(168, 85, 247, 0.1);
+}
+
+.flames-bg-pink-10 {
+  background-color: rgba(236, 72, 153, 0.1);
+}
+
+.flames-bg-green-10 {
+  background-color: rgba(34, 197, 94, 0.1);
+}
+
+/* Border colors */
+.flames-border {
+  border-color: var(--flames-border);
+}
+
+.flames-border-cyan {
+  border-color: var(--flames-neon-cyan);
+}
+
+.flames-border-purple {
+  border-color: var(--flames-neon-purple);
+}
+
+.flames-border-pink {
+  border-color: var(--flames-neon-pink);
+}
+
+/* Surface colors */
+.flames-surface-50 { background-color: var(--flames-surface-50); }
+.flames-surface-100 { background-color: var(--flames-surface-100); }
+.flames-surface-200 { background-color: var(--flames-surface-200); }
+.flames-surface-300 { background-color: var(--flames-surface-300); }
+.flames-surface-400 { background-color: var(--flames-surface-400); }
+.flames-surface-500 { background-color: var(--flames-surface-500); }
+.flames-surface-600 { background-color: var(--flames-surface-600); }
+.flames-surface-700 { background-color: var(--flames-surface-700); }
+.flames-surface-800 { background-color: var(--flames-surface-800); }
+.flames-surface-900 { background-color: var(--flames-surface-900); }
+.flames-surface-950 { background-color: var(--flames-surface-950); }

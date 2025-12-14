@@ -1,0 +1,16 @@
+/**
+ * NeonFlame UI - All Integrations
+ * Import this file to get all third-party integrations
+ */
+
+@import './select2.css';
+@import './datatables.css';
+@import './forms.css';
+@import './modals.css';
+@import './toasts.css';
+@import './menus.css';
+@import './views.css';
+@import './flatpickr.css';
+@import './sweetalert2.css';
+@import './toastr.css';
+@import './notyf.css';

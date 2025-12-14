@@ -1,0 +1,332 @@
+/**
+ * NeonFlame UI - Advanced Forms Integration
+ * Styles for form validation, file uploads, date pickers, etc.
+ */
+
+/* Form validation states */
+.flames-form-control.is-valid {
+  border-color: var(--flames-neon-green);
+}
+
+.flames-form-control.is-valid:focus {
+  border-color: var(--flames-neon-green);
+  box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.2);
+}
+
+.flames-form-control.is-invalid {
+  border-color: var(--flames-neon-pink);
+}
+
+.flames-form-control.is-invalid:focus {
+  border-color: var(--flames-neon-pink);
+  box-shadow: 0 0 0 2px rgba(236, 72, 153, 0.2);
+}
+
+.flames-valid-feedback {
+  display: none;
+  color: var(--flames-neon-green);
+  font-size: 0.75rem;
+  margin-top: var(--flames-space-1);
+}
+
+.flames-invalid-feedback {
+  display: none;
+  color: var(--flames-neon-pink);
+  font-size: 0.75rem;
+  margin-top: var(--flames-space-1);
+}
+
+.is-valid ~ .flames-valid-feedback,
+.is-invalid ~ .flames-invalid-feedback {
+  display: block;
+}
+
+/* File upload */
+.flames-file-upload {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--flames-space-8);
+  background-color: var(--flames-input-bg);
+  border: 2px dashed var(--flames-border);
+  border-radius: var(--flames-radius-xl);
+  cursor: pointer;
+  transition: all var(--flames-transition-normal);
+}
+
+.flames-file-upload:hover {
+  border-color: var(--flames-neon-cyan);
+  background-color: rgba(0, 245, 255, 0.05);
+}
+
+.flames-file-upload.dragover {
+  border-color: var(--flames-neon-cyan);
+  background-color: rgba(0, 245, 255, 0.1);
+  box-shadow: 0 0 20px rgba(0, 245, 255, 0.2);
+}
+
+.flames-file-upload input[type="file"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.flames-file-upload-icon {
+  width: 48px;
+  height: 48px;
+  margin-bottom: var(--flames-space-4);
+  color: var(--flames-text-muted);
+}
+
+.flames-file-upload-text {
+  color: var(--flames-text);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+.flames-file-upload-hint {
+  color: var(--flames-text-muted);
+  font-size: 0.75rem;
+  margin-top: var(--flames-space-1);
+}
+
+/* File list */
+.flames-file-list {
+  list-style: none;
+  margin: var(--flames-space-4) 0 0;
+  padding: 0;
+}
+
+.flames-file-item {
+  display: flex;
+  align-items: center;
+  gap: var(--flames-space-3);
+  padding: var(--flames-space-3);
+  background-color: var(--flames-bg-tertiary);
+  border-radius: var(--flames-radius-md);
+  margin-bottom: var(--flames-space-2);
+}
+
+.flames-file-item-icon {
+  width: 32px;
+  height: 32px;
+  color: var(--flames-neon-cyan);
+}
+
+.flames-file-item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.flames-file-item-name {
+  color: var(--flames-text);
+  font-size: 0.875rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.flames-file-item-size {
+  color: var(--flames-text-muted);
+  font-size: 0.75rem;
+}
+
+.flames-file-item-remove {
+  padding: var(--flames-space-1);
+  background: transparent;
+  border: none;
+  color: var(--flames-text-muted);
+  cursor: pointer;
+  transition: color var(--flames-transition-fast);
+}
+
+.flames-file-item-remove:hover {
+  color: var(--flames-neon-pink);
+}
+
+/* Date picker integration (flatpickr compatible) */
+.flatpickr-calendar {
+  background-color: var(--flames-card-bg) !important;
+  backdrop-filter: blur(24px);
+  border: 1px solid var(--flames-border) !important;
+  border-radius: var(--flames-radius-lg) !important;
+  box-shadow: var(--flames-shadow-glass) !important;
+  font-family: var(--flames-font-sans) !important;
+}
+
+.flatpickr-months {
+  background-color: var(--flames-bg-tertiary);
+  border-radius: var(--flames-radius-lg) var(--flames-radius-lg) 0 0;
+}
+
+.flatpickr-months .flatpickr-month {
+  color: var(--flames-text) !important;
+  fill: var(--flames-text) !important;
+}
+
+.flatpickr-current-month .flatpickr-monthDropdown-months {
+  background-color: var(--flames-input-bg) !important;
+  color: var(--flames-text) !important;
+}
+
+.flatpickr-current-month input.cur-year {
+  color: var(--flames-text) !important;
+}
+
+.flatpickr-weekdays {
+  background-color: var(--flames-bg-tertiary) !important;
+}
+
+.flatpickr-weekday {
+  color: var(--flames-text-muted) !important;
+  font-weight: 600 !important;
+}
+
+.flatpickr-day {
+  color: var(--flames-text) !important;
+  border-radius: var(--flames-radius-md) !important;
+}
+
+.flatpickr-day:hover {
+  background-color: var(--flames-bg-tertiary) !important;
+  border-color: transparent !important;
+}
+
+.flatpickr-day.selected,
+.flatpickr-day.startRange,
+.flatpickr-day.endRange {
+  background: linear-gradient(135deg, var(--flames-neon-cyan), var(--flames-neon-purple)) !important;
+  border-color: transparent !important;
+  color: white !important;
+}
+
+.flatpickr-day.inRange {
+  background-color: rgba(0, 245, 255, 0.1) !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+.flatpickr-day.today {
+  border-color: var(--flames-neon-cyan) !important;
+}
+
+.flatpickr-day.disabled {
+  color: var(--flames-text-muted) !important;
+}
+
+.flatpickr-time {
+  border-top: 1px solid var(--flames-border) !important;
+}
+
+.flatpickr-time input {
+  color: var(--flames-text) !important;
+}
+
+.flatpickr-time .flatpickr-am-pm {
+  color: var(--flames-text) !important;
+}
+
+.flatpickr-time .flatpickr-am-pm:hover {
+  background-color: var(--flames-bg-tertiary) !important;
+}
+
+/* Input groups */
+.flames-input-group {
+  display: flex;
+  position: relative;
+}
+
+.flames-input-group > .flames-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.flames-input-group > .flames-input:not(:first-child) {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.flames-input-group > .flames-input:not(:last-child) {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.flames-input-group-prepend,
+.flames-input-group-append {
+  display: flex;
+  align-items: center;
+  padding: 0 var(--flames-space-3);
+  background-color: var(--flames-bg-tertiary);
+  border: 1px solid var(--flames-border);
+  color: var(--flames-text-muted);
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+
+.flames-input-group-prepend {
+  border-right: none;
+  border-radius: var(--flames-radius-lg) 0 0 var(--flames-radius-lg);
+}
+
+.flames-input-group-append {
+  border-left: none;
+  border-radius: 0 var(--flames-radius-lg) var(--flames-radius-lg) 0;
+}
+
+/* Range slider */
+.flames-range {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 6px;
+  background: var(--flames-bg-tertiary);
+  border-radius: var(--flames-radius-full);
+  outline: none;
+}
+
+.flames-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  background: linear-gradient(135deg, var(--flames-neon-cyan), var(--flames-neon-purple));
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(0, 245, 255, 0.3);
+  transition: transform var(--flames-transition-fast);
+}
+
+.flames-range::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}
+
+.flames-range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  background: linear-gradient(135deg, var(--flames-neon-cyan), var(--flames-neon-purple));
+  border-radius: 50%;
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 0 10px rgba(0, 245, 255, 0.3);
+}
+
+/* Color picker */
+.flames-color-picker {
+  width: 100%;
+  height: 42px;
+  padding: var(--flames-space-1);
+  background-color: var(--flames-input-bg);
+  border: 1px solid var(--flames-border);
+  border-radius: var(--flames-radius-lg);
+  cursor: pointer;
+}
+
+.flames-color-picker::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.flames-color-picker::-webkit-color-swatch {
+  border: none;
+  border-radius: var(--flames-radius-md);
+}

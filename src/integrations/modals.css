@@ -1,0 +1,317 @@
+/**
+ * NeonFlame UI - Modals Integration
+ * Styles for modals, dialogs, and overlays
+ */
+
+/* Modal backdrop */
+.flames-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 999;
+  opacity: 0;
+  visibility: hidden;
+  transition: all var(--flames-transition-normal);
+}
+
+.flames-modal-backdrop.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Modal container */
+.flames-modal {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--flames-space-4);
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transition: all var(--flames-transition-normal);
+}
+
+.flames-modal.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Modal content */
+.flames-modal-content {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  max-height: calc(100vh - var(--flames-space-8));
+  background-color: var(--flames-card-bg);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--flames-border);
+  border-radius: var(--flames-radius-xl);
+  box-shadow: var(--flames-shadow-glass), 0 0 40px rgba(0, 245, 255, 0.1);
+  overflow: hidden;
+  transform: scale(0.95) translateY(20px);
+  transition: transform var(--flames-transition-normal);
+}
+
+.flames-modal.show .flames-modal-content {
+  transform: scale(1) translateY(0);
+}
+
+/* Modal sizes */
+.flames-modal-sm .flames-modal-content {
+  max-width: 350px;
+}
+
+.flames-modal-lg .flames-modal-content {
+  max-width: 700px;
+}
+
+.flames-modal-xl .flames-modal-content {
+  max-width: 900px;
+}
+
+.flames-modal-fullscreen .flames-modal-content {
+  max-width: 100%;
+  max-height: 100%;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+}
+
+/* Modal header */
+.flames-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--flames-space-4) var(--flames-space-6);
+  border-bottom: 1px solid var(--flames-border);
+}
+
+.flames-modal-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--flames-text);
+  margin: 0;
+}
+
+.flames-modal-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: transparent;
+  border: none;
+  border-radius: var(--flames-radius-md);
+  color: var(--flames-text-muted);
+  cursor: pointer;
+  transition: all var(--flames-transition-fast);
+}
+
+.flames-modal-close:hover {
+  background-color: var(--flames-bg-tertiary);
+  color: var(--flames-neon-pink);
+}
+
+/* Modal body */
+.flames-modal-body {
+  padding: var(--flames-space-6);
+  overflow-y: auto;
+  max-height: calc(100vh - 200px);
+  color: var(--flames-text);
+}
+
+.flames-modal-fullscreen .flames-modal-body {
+  max-height: calc(100vh - 140px);
+}
+
+/* Modal footer */
+.flames-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--flames-space-3);
+  padding: var(--flames-space-4) var(--flames-space-6);
+  border-top: 1px solid var(--flames-border);
+}
+
+/* Confirm dialog */
+.flames-confirm-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto var(--flames-space-4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--flames-radius-full);
+}
+
+.flames-confirm-icon.warning {
+  background-color: rgba(249, 115, 22, 0.1);
+  color: var(--flames-neon-orange);
+}
+
+.flames-confirm-icon.danger {
+  background-color: rgba(236, 72, 153, 0.1);
+  color: var(--flames-neon-pink);
+}
+
+.flames-confirm-icon.success {
+  background-color: rgba(34, 197, 94, 0.1);
+  color: var(--flames-neon-green);
+}
+
+.flames-confirm-icon.info {
+  background-color: rgba(0, 245, 255, 0.1);
+  color: var(--flames-neon-cyan);
+}
+
+.flames-confirm-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--flames-text);
+  text-align: center;
+  margin-bottom: var(--flames-space-2);
+}
+
+.flames-confirm-message {
+  color: var(--flames-text-muted);
+  text-align: center;
+  font-size: 0.875rem;
+}
+
+/* SweetAlert2 integration */
+.swal2-popup.flames-swal {
+  background-color: var(--flames-card-bg) !important;
+  backdrop-filter: blur(24px);
+  border: 1px solid var(--flames-border) !important;
+  border-radius: var(--flames-radius-xl) !important;
+  box-shadow: var(--flames-shadow-glass) !important;
+  color: var(--flames-text) !important;
+  font-family: var(--flames-font-sans) !important;
+}
+
+.swal2-popup.flames-swal .swal2-title {
+  color: var(--flames-text) !important;
+}
+
+.swal2-popup.flames-swal .swal2-html-container {
+  color: var(--flames-text-muted) !important;
+}
+
+.swal2-popup.flames-swal .swal2-confirm {
+  background: linear-gradient(135deg, var(--flames-neon-cyan), var(--flames-neon-purple)) !important;
+  border: none !important;
+  border-radius: var(--flames-radius-lg) !important;
+  font-weight: 600 !important;
+}
+
+.swal2-popup.flames-swal .swal2-cancel {
+  background-color: transparent !important;
+  border: 1px solid var(--flames-border) !important;
+  border-radius: var(--flames-radius-lg) !important;
+  color: var(--flames-text) !important;
+}
+
+.swal2-popup.flames-swal .swal2-cancel:hover {
+  background-color: var(--flames-bg-tertiary) !important;
+}
+
+.swal2-popup.flames-swal .swal2-input {
+  background-color: var(--flames-input-bg) !important;
+  border: 1px solid var(--flames-border) !important;
+  border-radius: var(--flames-radius-lg) !important;
+  color: var(--flames-text) !important;
+}
+
+.swal2-popup.flames-swal .swal2-input:focus {
+  border-color: rgba(0, 245, 255, 0.5) !important;
+  box-shadow: 0 0 0 2px rgba(0, 245, 255, 0.2) !important;
+}
+
+/* Drawer / Slide panel */
+.flames-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 999;
+  opacity: 0;
+  visibility: hidden;
+  transition: all var(--flames-transition-normal);
+}
+
+.flames-drawer-backdrop.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.flames-drawer {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: 400px;
+  max-width: 100%;
+  background-color: var(--flames-card-bg);
+  backdrop-filter: blur(24px);
+  border: 1px solid var(--flames-border);
+  box-shadow: var(--flames-shadow-glass);
+  z-index: 1000;
+  transition: transform var(--flames-transition-normal);
+  display: flex;
+  flex-direction: column;
+}
+
+.flames-drawer-right {
+  right: 0;
+  transform: translateX(100%);
+  border-left: 1px solid var(--flames-border);
+  border-right: none;
+}
+
+.flames-drawer-left {
+  left: 0;
+  transform: translateX(-100%);
+  border-right: 1px solid var(--flames-border);
+  border-left: none;
+}
+
+.flames-drawer.show {
+  transform: translateX(0);
+}
+
+.flames-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--flames-space-4) var(--flames-space-6);
+  border-bottom: 1px solid var(--flames-border);
+  flex-shrink: 0;
+}
+
+.flames-drawer-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--flames-text);
+  margin: 0;
+}
+
+.flames-drawer-body {
+  flex: 1;
+  padding: var(--flames-space-6);
+  overflow-y: auto;
+}
+
+.flames-drawer-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--flames-space-3);
+  padding: var(--flames-space-4) var(--flames-space-6);
+  border-top: 1px solid var(--flames-border);
+  flex-shrink: 0;
+}

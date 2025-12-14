@@ -1,0 +1,141 @@
+/* ========================================
+   Base Reset & Defaults
+   ======================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  border-width: 0;
+  border-style: solid;
+  border-color: var(--flames-border);
+}
+
+html {
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+  -moz-tab-size: 4;
+  tab-size: 4;
+}
+
+body {
+  margin: 0;
+  line-height: inherit;
+  background-color: var(--flames-bg);
+  color: var(--flames-text);
+  font-family: var(--flames-font-sans);
+  font-feature-settings: "rlig" 1, "calt" 1;
+  transition: background-color var(--flames-transition-normal), color var(--flames-transition-normal);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: var(--flames-bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--flames-border);
+  border-radius: var(--flames-radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--flames-text-muted);
+}
+
+/* Firefox scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--flames-border) var(--flames-bg-secondary);
+}
+
+/* Selection */
+::selection {
+  background-color: rgba(0, 245, 255, 0.3);
+  color: white;
+}
+
+/* Links */
+a {
+  color: inherit;
+  text-decoration: inherit;
+}
+
+/* Headings */
+h1, h2, h3, h4, h5, h6 {
+  font-size: inherit;
+  font-weight: inherit;
+  margin: 0;
+}
+
+/* Lists */
+ol, ul, menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Images */
+img, svg, video, canvas, audio, iframe, embed, object {
+  display: block;
+  vertical-align: middle;
+}
+
+img, video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Tables */
+table {
+  text-indent: 0;
+  border-color: inherit;
+  border-collapse: collapse;
+}
+
+/* Form elements */
+button, input, optgroup, select, textarea {
+  font-family: inherit;
+  font-size: 100%;
+  line-height: inherit;
+  color: inherit;
+  margin: 0;
+  padding: 0;
+}
+
+button, select {
+  text-transform: none;
+}
+
+button,
+[type='button'],
+[type='reset'],
+[type='submit'] {
+  -webkit-appearance: button;
+  background-color: transparent;
+  background-image: none;
+  cursor: pointer;
+}
+
+:-moz-focusring {
+  outline: auto;
+}
+
+:-moz-ui-invalid {
+  box-shadow: none;
+}
+
+/* Remove default focus styles */
+:focus {
+  outline: none;
+}
+
+/* Placeholder */
+::placeholder {
+  opacity: 1;
+  color: var(--flames-text-muted);
+}

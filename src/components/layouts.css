@@ -1,0 +1,265 @@
+/**
+ * NeonFlame UI - Layout Components
+ * Page Layout, Container, Grid, Sections
+ */
+
+/* ========================================
+   Page Layout
+   ======================================== */
+
+.flames-page {
+  min-height: 100vh;
+  background-color: var(--flames-bg);
+  color: var(--flames-text);
+}
+
+.flames-page-wrapper {
+  display: flex;
+  min-height: 100vh;
+}
+
+.flames-page-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.flames-page-with-sidebar {
+  padding-left: 280px;
+  transition: padding-left var(--flames-transition-normal);
+}
+
+.flames-page-with-sidebar.sidebar-collapsed {
+  padding-left: 80px;
+}
+
+@media (max-width: 1024px) {
+  .flames-page-with-sidebar {
+    padding-left: 0;
+  }
+}
+
+/* ========================================
+   Page Header
+   ======================================== */
+
+.flames-page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--flames-space-4);
+  padding: var(--flames-space-6);
+  border-bottom: 1px solid var(--flames-border);
+  background-color: var(--flames-header-bg);
+  backdrop-filter: blur(24px);
+}
+
+.flames-page-header-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.flames-page-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--flames-text);
+  margin: 0;
+}
+
+.flames-page-subtitle {
+  font-size: 0.875rem;
+  color: var(--flames-text-muted);
+  margin-top: var(--flames-space-1);
+}
+
+.flames-page-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--flames-space-3);
+  flex-shrink: 0;
+}
+
+/* ========================================
+   Page Body
+   ======================================== */
+
+.flames-page-body {
+  flex: 1;
+  padding: var(--flames-space-6);
+}
+
+.flames-page-body-compact {
+  padding: var(--flames-space-4);
+}
+
+.flames-page-body-flush {
+  padding: 0;
+}
+
+/* ========================================
+   Container
+   ======================================== */
+
+.flames-container {
+  width: 100%;
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--flames-space-4);
+  padding-right: var(--flames-space-4);
+}
+
+.flames-container-sm {
+  max-width: 640px;
+}
+
+.flames-container-md {
+  max-width: 768px;
+}
+
+.flames-container-lg {
+  max-width: 1024px;
+}
+
+.flames-container-xl {
+  max-width: 1280px;
+}
+
+.flames-container-2xl {
+  max-width: 1536px;
+}
+
+.flames-container-full {
+  max-width: 100%;
+}
+
+/* ========================================
+   Sections
+   ======================================== */
+
+.flames-section {
+  padding: var(--flames-space-8) 0;
+}
+
+.flames-section-sm {
+  padding: var(--flames-space-4) 0;
+}
+
+.flames-section-lg {
+  padding: var(--flames-space-12) 0;
+}
+
+.flames-section-header {
+  margin-bottom: var(--flames-space-6);
+}
+
+.flames-section-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--flames-text);
+  margin: 0;
+}
+
+.flames-section-description {
+  font-size: 0.875rem;
+  color: var(--flames-text-muted);
+  margin-top: var(--flames-space-2);
+}
+
+/* ========================================
+   Grid Layouts
+   ======================================== */
+
+.flames-grid {
+  display: grid;
+  gap: var(--flames-space-4);
+}
+
+.flames-grid-cols-1 { grid-template-columns: repeat(1, 1fr); }
+.flames-grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
+.flames-grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
+.flames-grid-cols-4 { grid-template-columns: repeat(4, 1fr); }
+.flames-grid-cols-5 { grid-template-columns: repeat(5, 1fr); }
+.flames-grid-cols-6 { grid-template-columns: repeat(6, 1fr); }
+
+.flames-grid-gap-2 { gap: var(--flames-space-2); }
+.flames-grid-gap-4 { gap: var(--flames-space-4); }
+.flames-grid-gap-6 { gap: var(--flames-space-6); }
+.flames-grid-gap-8 { gap: var(--flames-space-8); }
+
+@media (max-width: 1024px) {
+  .flames-grid-cols-4,
+  .flames-grid-cols-5,
+  .flames-grid-cols-6 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .flames-grid-cols-2,
+  .flames-grid-cols-3,
+  .flames-grid-cols-4,
+  .flames-grid-cols-5,
+  .flames-grid-cols-6 {
+    grid-template-columns: repeat(1, 1fr);
+  }
+}
+
+.flames-grid-auto {
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.flames-grid-auto-sm {
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+.flames-grid-auto-lg {
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+}
+
+/* ========================================
+   Flexbox Utilities
+   ======================================== */
+
+.flames-flex {
+  display: flex;
+}
+
+.flames-flex-col {
+  flex-direction: column;
+}
+
+.flames-flex-wrap {
+  flex-wrap: wrap;
+}
+
+.flames-items-center {
+  align-items: center;
+}
+
+.flames-items-start {
+  align-items: flex-start;
+}
+
+.flames-items-end {
+  align-items: flex-end;
+}
+
+.flames-justify-center {
+  justify-content: center;
+}
+
+.flames-justify-between {
+  justify-content: space-between;
+}
+
+.flames-justify-end {
+  justify-content: flex-end;
+}
+
+.flames-gap-2 { gap: var(--flames-space-2); }
+.flames-gap-3 { gap: var(--flames-space-3); }
+.flames-gap-4 { gap: var(--flames-space-4); }
+.flames-gap-6 { gap: var(--flames-space-6); }
+.flames-gap-8 { gap: var(--flames-space-8); }

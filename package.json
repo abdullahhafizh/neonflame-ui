@@ -1,0 +1,138 @@
+{
+  "name": "neonflame-ui",
+  "version": "1.0.0",
+  "description": "A futuristic CSS framework with neo-morphism, neon accents, and glassmorphism. Framework-agnostic - works with React, Vue, Svelte, or vanilla HTML. Includes Tailwind CSS preset and 30+ ready-to-use components.",
+  "main": "index.cjs",
+  "module": "index.js",
+  "types": "index.d.ts",
+  "style": "dist/flames-ui.css",
+  "unpkg": "dist/flames-ui.min.css",
+  "jsdelivr": "dist/flames-ui.min.css",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.js",
+      "require": "./index.cjs",
+      "style": "./dist/flames-ui.css"
+    },
+    "./css": "./dist/flames-ui.css",
+    "./css/min": "./dist/flames-ui.min.css",
+    "./dist/flames-ui.css": "./dist/flames-ui.css",
+    "./dist/flames-ui.min.css": "./dist/flames-ui.min.css",
+    "./preset": {
+      "import": "./src/tailwind-preset.js",
+      "require": "./src/tailwind-preset.cjs"
+    },
+    "./plugin": {
+      "import": "./src/tailwind-plugin.js",
+      "require": "./src/tailwind-plugin.cjs"
+    },
+    "./tailwind": {
+      "import": "./src/tailwind-preset.js",
+      "require": "./src/tailwind-preset.cjs"
+    },
+    "./tailwind-preset": {
+      "import": "./src/tailwind-preset.js",
+      "require": "./src/tailwind-preset.cjs"
+    },
+    "./tailwind-plugin": {
+      "import": "./src/tailwind-plugin.js",
+      "require": "./src/tailwind-plugin.cjs"
+    },
+    "./integrations": "./src/integrations/index.css",
+    "./integrations/select2": "./src/integrations/select2.css",
+    "./integrations/datatables": "./src/integrations/datatables.css",
+    "./integrations/forms": "./src/integrations/forms.css",
+    "./integrations/modals": "./src/integrations/modals.css",
+    "./integrations/toasts": "./src/integrations/toasts.css",
+    "./integrations/menus": "./src/integrations/menus.css",
+    "./integrations/views": "./src/integrations/views.css",
+    "./integrations/flatpickr": "./src/integrations/flatpickr.css",
+    "./integrations/sweetalert2": "./src/integrations/sweetalert2.css",
+    "./integrations/toastr": "./src/integrations/toastr.css",
+    "./integrations/notyf": "./src/integrations/notyf.css",
+    "./components/menus": "./src/components/menus.css",
+    "./components/layouts": "./src/components/layouts.css",
+    "./components/dashboard": "./src/components/dashboard.css",
+    "./components/views": "./src/components/views.css",
+    "./components/states": "./src/components/states.css",
+    "./components/marketing": "./src/components/marketing.css",
+    "./components/integrations": "./src/components/integrations.css",
+    "./components/buttons": "./src/components/buttons.css",
+    "./components/cards": "./src/components/cards.css",
+    "./components/forms": "./src/components/forms.css",
+    "./components/navigation": "./src/components/navigation.css",
+    "./react": {
+      "types": "./src/react/index.d.ts",
+      "import": "./src/react/index.js",
+      "require": "./src/react/index.js"
+    },
+    "./vue": {
+      "import": "./src/vue/index.js",
+      "require": "./src/vue/index.js"
+    },
+    "./svelte": {
+      "import": "./src/svelte/index.js",
+      "svelte": "./src/svelte/index.js"
+    },
+    "./svelte/*": "./src/svelte/*.svelte"
+  },
+  "files": [
+    "dist",
+    "src",
+    "index.js",
+    "index.cjs",
+    "index.d.ts",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "npm run build:css && npm run build:min",
+    "build:css": "postcss src/flames-ui.css -o dist/flames-ui.css",
+    "build:min": "postcss src/flames-ui.css -o dist/flames-ui.min.css --env production",
+    "watch": "postcss src/flames-ui.css -o dist/flames-ui.css --watch",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "css",
+    "css-framework",
+    "ui-kit",
+    "neon",
+    "neo-morphism",
+    "glassmorphism",
+    "dark-mode",
+    "tailwindcss",
+    "react",
+    "vue",
+    "svelte",
+    "components",
+    "design-system",
+    "futuristic",
+    "modern-ui"
+  ],
+  "author": "NeonFlame",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/abdullahhafizh/neonflame-ui.git"
+  },
+  "homepage": "https://neonflame-ui.dev",
+  "bugs": {
+    "url": "https://github.com/abdullahhafizh/neonflame-ui/issues"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.22",
+    "cssnano": "^7.0.6",
+    "postcss": "^8.5.6",
+    "postcss-cli": "^11.0.0",
+    "postcss-import": "^16.1.0",
+    "postcss-preset-env": "^10.1.3"
+  },
+  "peerDependencies": {
+    "tailwindcss": ">=3.0.0 || >=4.0.0"
+  },
+  "peerDependenciesMeta": {
+    "tailwindcss": {
+      "optional": true
+    }
+  }
+}

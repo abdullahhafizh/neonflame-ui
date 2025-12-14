@@ -1,0 +1,152 @@
+/* ========================================
+   Effects & Backgrounds
+   ======================================== */
+
+/* Glass effect */
+.flames-glass {
+  background-color: var(--flames-card-bg);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--flames-border);
+}
+
+.flames-glass-strong {
+  background-color: var(--flames-card-bg);
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+  border: 1px solid var(--flames-border);
+}
+
+/* Neon glow effects */
+.flames-glow-cyan {
+  box-shadow: var(--flames-shadow-neon-cyan);
+}
+
+.flames-glow-purple {
+  box-shadow: var(--flames-shadow-neon-purple);
+}
+
+.flames-glow-pink {
+  box-shadow: var(--flames-shadow-neon-pink);
+}
+
+/* Neon border glow */
+.flames-neon-border-cyan {
+  border: 1px solid rgba(0, 245, 255, 0.5);
+  box-shadow: 0 0 15px rgba(0, 245, 255, 0.2), inset 0 0 15px rgba(0, 245, 255, 0.05);
+}
+
+.flames-neon-border-purple {
+  border: 1px solid rgba(168, 85, 247, 0.5);
+  box-shadow: 0 0 15px rgba(168, 85, 247, 0.2), inset 0 0 15px rgba(168, 85, 247, 0.05);
+}
+
+.flames-neon-border-pink {
+  border: 1px solid rgba(236, 72, 153, 0.5);
+  box-shadow: 0 0 15px rgba(236, 72, 153, 0.2), inset 0 0 15px rgba(236, 72, 153, 0.05);
+}
+
+/* Neo-morphism shadows */
+.flames-shadow-neo {
+  box-shadow: var(--flames-shadow-neo);
+}
+
+.flames-shadow-neo-sm {
+  box-shadow: var(--flames-shadow-neo-sm);
+}
+
+.flames-shadow-neo-inset {
+  box-shadow: var(--flames-shadow-neo-inset);
+}
+
+.flames-shadow-glass {
+  box-shadow: var(--flames-shadow-glass);
+}
+
+/* Background patterns */
+.flames-bg-mesh {
+  background-image: 
+    radial-gradient(at 40% 20%, rgba(0, 245, 255, var(--flames-mesh-opacity)) 0px, transparent 50%),
+    radial-gradient(at 80% 0%, rgba(168, 85, 247, var(--flames-mesh-opacity)) 0px, transparent 50%),
+    radial-gradient(at 0% 50%, rgba(236, 72, 153, calc(var(--flames-mesh-opacity) * 0.75)) 0px, transparent 50%),
+    radial-gradient(at 80% 80%, rgba(0, 245, 255, calc(var(--flames-mesh-opacity) * 0.75)) 0px, transparent 50%);
+}
+
+.flames-bg-dots {
+  background-image: radial-gradient(currentColor 1px, transparent 1px);
+  background-size: 20px 20px;
+  opacity: var(--flames-dots-opacity);
+}
+
+.flames-bg-grid {
+  background-image: 
+    linear-gradient(var(--flames-border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--flames-border) 1px, transparent 1px);
+  background-size: 40px 40px;
+  opacity: 0.3;
+}
+
+/* Gradient backgrounds */
+.flames-bg-gradient-neon {
+  background: linear-gradient(135deg, var(--flames-neon-cyan) 0%, var(--flames-neon-purple) 50%, var(--flames-neon-pink) 100%);
+}
+
+.flames-bg-gradient-neon-soft {
+  background: linear-gradient(135deg, rgba(0, 245, 255, 0.1) 0%, rgba(168, 85, 247, 0.1) 50%, rgba(236, 72, 153, 0.1) 100%);
+}
+
+/* Hide scrollbar but keep functionality */
+.flames-scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.flames-scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Transition utilities */
+.flames-transition {
+  transition: all var(--flames-transition-normal);
+}
+
+.flames-transition-fast {
+  transition: all var(--flames-transition-fast);
+}
+
+.flames-transition-slow {
+  transition: all var(--flames-transition-slow);
+}
+
+/* Hover effects */
+.flames-hover-lift {
+  transition: transform var(--flames-transition-normal);
+}
+
+.flames-hover-lift:hover {
+  transform: translateY(-4px);
+}
+
+.flames-hover-scale {
+  transition: transform var(--flames-transition-normal);
+}
+
+.flames-hover-scale:hover {
+  transform: scale(1.02);
+}
+
+.flames-hover-glow-cyan {
+  transition: box-shadow var(--flames-transition-normal);
+}
+
+.flames-hover-glow-cyan:hover {
+  box-shadow: var(--flames-shadow-neon-cyan);
+}
+
+.flames-hover-glow-purple {
+  transition: box-shadow var(--flames-transition-normal);
+}
+
+.flames-hover-glow-purple:hover {
+  box-shadow: var(--flames-shadow-neon-purple);
+}

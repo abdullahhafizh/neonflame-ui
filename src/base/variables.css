@@ -1,0 +1,136 @@
+/* ========================================
+   CSS Custom Properties (Variables)
+   ======================================== */
+
+:root {
+  /* Neon accent colors */
+  --flames-neon-cyan: #00f5ff;
+  --flames-neon-purple: #a855f7;
+  --flames-neon-pink: #ec4899;
+  --flames-neon-green: #22c55e;
+  --flames-neon-blue: #3b82f6;
+  --flames-neon-orange: #f97316;
+
+  /* Surface colors */
+  --flames-surface-50: #f8fafc;
+  --flames-surface-100: #f1f5f9;
+  --flames-surface-200: #e2e8f0;
+  --flames-surface-300: #cbd5e1;
+  --flames-surface-400: #94a3b8;
+  --flames-surface-500: #64748b;
+  --flames-surface-600: #475569;
+  --flames-surface-700: #334155;
+  --flames-surface-800: #1e293b;
+  --flames-surface-900: #0f172a;
+  --flames-surface-950: #020617;
+
+  /* Primary colors */
+  --flames-primary-50: #f0f9ff;
+  --flames-primary-100: #e0f2fe;
+  --flames-primary-200: #bae6fd;
+  --flames-primary-300: #7dd3fc;
+  --flames-primary-400: #38bdf8;
+  --flames-primary-500: #0ea5e9;
+  --flames-primary-600: #0284c7;
+  --flames-primary-700: #0369a1;
+  --flames-primary-800: #075985;
+  --flames-primary-900: #0c4a6e;
+  --flames-primary-950: #082f49;
+
+  /* Font families */
+  --flames-font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --flames-font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace;
+
+  /* Box shadows */
+  --flames-shadow-neo: 8px 8px 16px rgba(0, 0, 0, 0.25), -4px -4px 12px rgba(255, 255, 255, 0.03);
+  --flames-shadow-neo-sm: 4px 4px 8px rgba(0, 0, 0, 0.2), -2px -2px 6px rgba(255, 255, 255, 0.02);
+  --flames-shadow-neo-inset: inset 4px 4px 8px rgba(0, 0, 0, 0.3), inset -2px -2px 6px rgba(255, 255, 255, 0.02);
+  --flames-shadow-neon-cyan: 0 0 20px rgba(0, 245, 255, 0.3), 0 0 40px rgba(0, 245, 255, 0.1);
+  --flames-shadow-neon-purple: 0 0 20px rgba(168, 85, 247, 0.3), 0 0 40px rgba(168, 85, 247, 0.1);
+  --flames-shadow-neon-pink: 0 0 20px rgba(236, 72, 153, 0.3), 0 0 40px rgba(236, 72, 153, 0.1);
+  --flames-shadow-glass: 0 8px 32px rgba(0, 0, 0, 0.12);
+
+  /* Border radius */
+  --flames-radius-sm: 0.375rem;
+  --flames-radius-md: 0.5rem;
+  --flames-radius-lg: 0.75rem;
+  --flames-radius-xl: 1rem;
+  --flames-radius-2xl: 1.5rem;
+  --flames-radius-3xl: 2rem;
+  --flames-radius-full: 9999px;
+
+  /* Spacing */
+  --flames-space-1: 0.25rem;
+  --flames-space-2: 0.5rem;
+  --flames-space-3: 0.75rem;
+  --flames-space-4: 1rem;
+  --flames-space-5: 1.25rem;
+  --flames-space-6: 1.5rem;
+  --flames-space-8: 2rem;
+  --flames-space-10: 2.5rem;
+  --flames-space-12: 3rem;
+
+  /* Transitions */
+  --flames-transition-fast: 150ms ease;
+  --flames-transition-normal: 300ms ease;
+  --flames-transition-slow: 500ms ease;
+}
+
+/* Light theme (default) */
+:root,
+[data-theme="light"],
+.flames-light {
+  --flames-bg: #f8fafc;
+  --flames-bg-secondary: #ffffff;
+  --flames-bg-tertiary: #f1f5f9;
+  --flames-text: #0f172a;
+  --flames-text-secondary: #334155;
+  --flames-text-muted: #64748b;
+  --flames-border: #e2e8f0;
+  --flames-card-bg: #ffffff;
+  --flames-card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+  --flames-input-bg: #ffffff;
+  --flames-sidebar-bg: #ffffff;
+  --flames-header-bg: #ffffff;
+  --flames-dots-opacity: 0.08;
+  --flames-mesh-opacity: 0.15;
+}
+
+/* Dark theme */
+[data-theme="dark"],
+.flames-dark {
+  --flames-bg: #020617;
+  --flames-bg-secondary: #0f172a;
+  --flames-bg-tertiary: #1e293b;
+  --flames-text: #f8fafc;
+  --flames-text-secondary: #e2e8f0;
+  --flames-text-muted: #94a3b8;
+  --flames-border: #334155;
+  --flames-card-bg: rgba(15, 23, 42, 0.8);
+  --flames-card-shadow: 8px 8px 16px rgba(0, 0, 0, 0.25), -4px -4px 12px rgba(255, 255, 255, 0.02);
+  --flames-input-bg: rgba(30, 41, 59, 0.5);
+  --flames-sidebar-bg: rgba(15, 23, 42, 0.8);
+  --flames-header-bg: rgba(15, 23, 42, 0.8);
+  --flames-dots-opacity: 0.05;
+  --flames-mesh-opacity: 0.08;
+}
+
+/* Dark mode via media query */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not(.flames-light) {
+    --flames-bg: #020617;
+    --flames-bg-secondary: #0f172a;
+    --flames-bg-tertiary: #1e293b;
+    --flames-text: #f8fafc;
+    --flames-text-secondary: #e2e8f0;
+    --flames-text-muted: #94a3b8;
+    --flames-border: #334155;
+    --flames-card-bg: rgba(15, 23, 42, 0.8);
+    --flames-card-shadow: 8px 8px 16px rgba(0, 0, 0, 0.25), -4px -4px 12px rgba(255, 255, 255, 0.02);
+    --flames-input-bg: rgba(30, 41, 59, 0.5);
+    --flames-sidebar-bg: rgba(15, 23, 42, 0.8);
+    --flames-header-bg: rgba(15, 23, 42, 0.8);
+    --flames-dots-opacity: 0.05;
+    --flames-mesh-opacity: 0.08;
+  }
+}
